@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Арина | Контакты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <img class="avatar" src="https://storage14.eljur.ru/storage/4688ebe0be320d91a69dcf259b352ae0?filename=02632EC1-04F2-4959-99D7-AC82E0340B7E.jpeg&domain=kip" alt="Арина">
+            <div>
+                <h1>Арина Крамаренко</h1>
+                <p>Студентка КИПФИН | Будущий разработчик</p>
+            </div>
+        </div>
+        <nav class="nav-buttons">
+            <a href="index.html" class="nav-btn">Обо мне</a>
+            <a href="catalog.html" class="nav-btn">Проекты</a>
+            <a href="gallery.html" class="nav-btn">Достижения</a>
+            <a href="contacts.html" class="nav-btn active">Контакты</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="contacts-wrapper">
+            <section class="contact-info">
+                <h2>Свяжитесь со мной</h2>
+                <div class="contact-card">
+                    <span class="contact-icon">📧</span>
+                    <div><strong>Email:</strong> <a href="mailto:arinakramarenko999@gmail.com">arinakramarenko999@gmail.com</a></div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">💬</span>
+                    <div><strong>Telegram:</strong> <a href="https://t.me/ru_ari98" target="_blank">@ru_ari98</a></div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">📘</span>
+                    <div><strong>ВКонтакте:</strong> <a href="https://vk.com/arina.ru09" target="_blank">vk.com/arina.ru09</a></div>
+                </div>
+                <div class="contact-card">
+                    <span class="contact-icon">🤖</span>
+                    <div><strong>Мой Telegram-бот:</strong> <a href="https://t.me/SuperMathCalculatorBot" target="_blank">@SuperMathCalculatorBot</a></div>
+                </div>
+            </section>
+
+            <section class="contact-form">
+                <h2>Напишите мне</h2>
+                <form id="feedbackForm">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" placeholder="Арина" required>
+
+                    <label for="contact">Телеграм / Email</label>
+                    <input type="text" id="contact" placeholder="@nickname или почта" required>
+
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" rows="4" placeholder="Чем могу помочь? Предложение о сотрудничестве..." required></textarea>
+
+                    <button type="button" class="submit-btn" id="submitBtn">Отправить сообщение</button>
+                    <div id="formFeedback" class="form-feedback"></div>
+                </form>
+                <p class="form-note">*Форма демонстрационная. Для оперативной связи используйте прямые контакты.</p>
+            </section>
+        </div>
+
+        <section>
+            <h2>Я открыта для</h2>
+            <div class="open-list">
+                <span class="open-item">Совместных учебных проектов</span>
+                <span class="open-item">Обмена опытом с новичками</span>
+                <span class="open-item">Стажировки frontend / web</span>
+                <span class="open-item">Участия в хакатонах</span>
+            </div>
+            <div class="social-buttons">
+                <a href="https://t.me/ru_ari98" class="social-link" target="_blank">Telegram</a>
+                <a href="https://vk.com/arina.ru09" class="social-link" target="_blank">ВКонтакте</a>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Арина Крамаренко | Студентка КИПФИН</p>
+    </footer>
+
+    <script>
+        document.getElementById('submitBtn').addEventListener('click', function() {
+            const name = document.getElementById('name').value.trim();
+            const contact = document.getElementById('contact').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const feedback = document.getElementById('formFeedback');
+
+            if (!name || !contact || !message) {
+                feedback.textContent = '❌ Пожалуйста, заполните все поля.';
+                feedback.style.color = '#c62828';
+                return;
+            }
+
+            feedback.textContent = '✅ Спасибо, ' + name + '! Ваше сообщение отправлено. Я свяжусь с вами.';
+            feedback.style.color = '#2e7d32';
+            
+            document.getElementById('name').value = '';
+            document.getElementById('contact').value = '';
+            document.getElementById('message').value = '';
+
+            setTimeout(() => {
+                feedback.textContent = '';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
